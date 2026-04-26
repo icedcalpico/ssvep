@@ -1,0 +1,23 @@
+ssvep: steady-state visual evoked potential
+-> 4 positions with 4 different frequencies; you can figure out where someone is looking by which frequency shows up most in their brain (fft application here)
+-> tldr which sine waves are we seeing the most and what do those sine waves correlate to/how do they manifest in real life
+
+data given:
+16 channels sampled at 256Hz
+
+fft -> sum of sine waves!
+
+tasks:
+1) cut 256 point windows (1 second intervals)
+2) zero-pad each sample to 2048 for higher resolution
+    - how someone explained it was like instead of 256 classifications for a 256 point set, you have 2048 classifications which is more specific
+    - or another way to look at it is like the higher the fft point is, the more we can specify what is in one signal
+    - if we did a 256 point fft, it would be 1hz per bin. the issue is, our target frequencies are 6, 6.66, 7.5, and 8.57. doing a 256 point instead of 2048 point would cause a frequency of 6.66 to round to 7 and so the data for the 6.66Hz bin would be cooked
+3) apply fft + average magnitudes within a trial
+
+end result:
+channel x frequency bin x trial
+
+gridsize
+-> does spatial frequency impact responsiveness of brain
+compare between gridsize 1 and 6 for spikes
